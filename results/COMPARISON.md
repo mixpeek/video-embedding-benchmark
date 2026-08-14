@@ -1,12 +1,12 @@
 # Video Embedding Benchmark — Results
 
-Models evaluated: 5
+Models evaluated: 6
 
 ## Overall Retrieval Performance
 
 | Model                       |   Dims |   NDCG@5 |   NDCG@10 |   R@1 |   R@5 |   MRR |   mAP@10 |   Latency (ms) | Vec Size   |
 |-----------------------------|--------|----------|-----------|-------|-------|-------|----------|----------------|------------|
-| Gemini Embedding 2          |   3072 |    0.697 |     0.769 | 0.2   | 0.717 | 0.896 |    0.712 |           2458 | 12,288 B   |
+| Gemini Embedding 2          |   3072 |    0.671 |     0.764 | 0.2   | 0.679 | 0.896 |    0.702 |           2094 | 12,288 B   |
 | Twelve Labs Marengo 2.7     |   1024 |    0.721 |     0.76  | 0.25  | 0.743 | 1     |    0.737 |          18148 | 4,096 B    |
 | X-CLIP Base (temporal)      |    512 |    0.327 |     0.47  | 0.067 | 0.367 | 0.52  |    0.338 |            192 | 2,048 B    |
 | SigLIP 2 SO400M (frame-avg) |   1152 |    0.202 |     0.325 | 0.075 | 0.237 | 0.466 |    0.204 |            636 | 4,608 B    |
@@ -17,7 +17,7 @@ Models evaluated: 5
 
 | Model                       |   Exact R@1 |   Exact R@5 |
 |-----------------------------|-------------|-------------|
-| Gemini Embedding 2          |       0.2   |       0.6   |
+| Gemini Embedding 2          |       0.2   |       0.588 |
 | Twelve Labs Marengo 2.7     |       0.25  |       0.667 |
 | InternVideo2-Stage2 6B      |       0.037 |       0.263 |
 | X-CLIP Base (temporal)      |       0.1   |       0.4   |
@@ -28,7 +28,7 @@ Models evaluated: 5
 
 | Model                       | Video Embed (median)   | Video Embed (p95)   | Text Embed (median)   | Type   |
 |-----------------------------|------------------------|---------------------|-----------------------|--------|
-| Gemini Embedding 2          | 2458 ms                | 3410 ms             | 330 ms                | API    |
+| Gemini Embedding 2          | 2094 ms                | 2789 ms             | 250 ms                | API    |
 | Twelve Labs Marengo 2.7     | 18148 ms               | 36154 ms            | 499 ms                | API    |
 | InternVideo2-Stage2 6B      | 24817 ms               | 27275 ms            | 194 ms                | Local  |
 | X-CLIP Base (temporal)      | 192 ms                 | 330 ms              | 46 ms                 | Local  |

@@ -206,9 +206,23 @@ def compute_all_metrics(
 # ---------------------------------------------------------------------------
 
 def load_model(name: str):
-    if name == "gemini":
+    if name == "gemini" or name == "gemini2_preview":
+        # gemini-embedding-2-preview (the endpoint the initial release actually
+        # ran under the "Gemini Embedding 2" label). "gemini" kept as an alias.
         from models.gemini_embed import GeminiEmbedder
-        return GeminiEmbedder()
+        return GeminiEmbedder(
+            model_id="gemini-embedding-2-preview",
+            name="gemini_embedding_2_preview",
+            display_name="Gemini Embedding 2 Preview",
+        )
+    elif name == "gemini2":
+        # gemini-embedding-2 (the non-preview GA generation)
+        from models.gemini_embed import GeminiEmbedder
+        return GeminiEmbedder(
+            model_id="gemini-embedding-2",
+            name="gemini_embedding_2",
+            display_name="Gemini Embedding 2",
+        )
     elif name == "marengo":
         from models.marengo_embed import MarengoEmbedder
         return MarengoEmbedder()

@@ -16,17 +16,30 @@ from .base import BaseEmbedder, EmbeddingResult
 
 
 class GeminiEmbedder(BaseEmbedder):
+    """Adapter for a Gemini video-embedding generation.
+
+    Parameterized by model_id so each embedding generation is a distinct,
+    correctly-labelled entry. NOTE gemini-embedding-001 is a TEXT-only model
+    and cannot embed video (embed_content returns 400 "The text content is
+    empty" for a video file), so it is deliberately not wired here — the video
+    retrieval benchmark can only score the video-capable generations.
+    """
+
     name = "gemini_embedding_2"
     display_name = "Gemini Embedding 2"
     dimensions = 3072
     is_api = True
 
-    def __init__(self, task_type: str = "RETRIEVAL_DOCUMENT", dimensions: int = 3072):
+    def __init__(self, model_id: str = "gemini-embedding-2-preview",
+                 name: str | None = None, display_name: str | None = None,
+                 task_type: str = "RETRIEVAL_DOCUMENT", dimensions: int = 3072):
         api_key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
         if not api_key:
             raise ValueError("GOOGLE_API_KEY or GEMINI_API_KEY environment variable required")
         self.client = genai.Client(api_key=api_key)
-        self.model_id = "gemini-embedding-2-preview"  # Embedding 2 model ID
+        self.model_id = model_id
+        self.name = name or ("gemini_" + model_id.replace("gemini-", "").replace("-", "_"))
+        self.display_name = display_name or model_id
         self.task_type = task_type
         self.dimensions = dimensions
 

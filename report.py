@@ -14,6 +14,11 @@ RESULTS_DIR = Path(__file__).parent / "results"
 REPORT_FILE = RESULTS_DIR / "COMPARISON.md"
 
 MODEL_ORDER = [
+    # gemini-embedding-2 is the single scoreable Gemini video-embedding model.
+    # gemini-embedding-2-preview is a byte-identical alias (cosine 1.0), kept as
+    # results/audit/gemini_embedding_2_preview.json for audit but NOT a row.
+    # gemini-embedding-001 is text-only and cannot embed video (see
+    # results/GEMINI-GENERATIONS.md).
     "gemini_embedding_2",
     "marengo_3",
     "internvideo2_6b",

@@ -6,7 +6,7 @@ A head-to-head comparison of multimodal embedding models for text-to-video retri
 
 | Model | Dims | NDCG@5 | NDCG@10 | R@1 | R@5 | MRR | mAP@10 | Latency (ms) | Vec Size |
 |-------|------|--------|---------|-----|-----|-----|--------|-------------|----------|
-| **Gemini Embedding 2** | 3072 | 0.697 | **0.769** | 0.200 | 0.717 | 0.896 | 0.712 | 2458 | 12,288 B |
+| **Gemini Embedding 2** | 3072 | 0.671 | **0.764** | 0.200 | 0.679 | 0.896 | 0.702 | 2094 | 12,288 B |
 | **Twelve Labs Marengo 2.7**\* | 1024 | **0.721** | 0.760 | **0.250** | **0.743** | **1.000** | **0.737** | 18148 | 4,096 B |
 | **Mixedbread Wholembed v3**\*\* | ColBERT | 0.644 | 0.757 | 0.216 | 0.649 | 0.932 | 0.688 | 500 | N/A |
 | X-CLIP Base (temporal) | 512 | 0.327 | 0.470 | 0.067 | 0.367 | 0.520 | 0.338 | 192 | 2,048 B |
@@ -16,8 +16,10 @@ A head-to-head comparison of multimodal embedding models for text-to-video retri
 \* *Marengo results based on 34/60 queries (56%) due to Twelve Labs free-tier daily rate limit (50 req/day). Full results pending re-run.*
 \*\* *Mixedbread results based on 37/60 queries (62%) due to rate limiting. Uses Stores API (ColBERT-style late interaction) — no single embedding vector.*
 
+*Gemini row re-run August 2026. The key exposes three Gemini embedding ids, but on video they reduce to this one row: `gemini-embedding-2-preview` returns byte-identical embeddings to `gemini-embedding-2` (cosine 1.0), and `gemini-embedding-001` is text-only and cannot embed video. Evidence and coverage in [results/GEMINI-GENERATIONS.md](results/GEMINI-GENERATIONS.md).*
+
 **Key takeaways:**
-- The top 3 are all API models — Gemini, Marengo, and Mixedbread cluster tightly at NDCG@10 0.757–0.769
+- The top 3 are all API models — Gemini, Marengo, and Mixedbread cluster tightly at NDCG@10 0.757–0.764
 - Marengo's perfect MRR means the correct video was *always* ranked #1 across all 34 evaluated queries — remarkable for a video-specialist model
 - Mixedbread Wholembed v3 is a strong third at NDCG@10=0.757 with perfect MRR on hard negatives (1.000) — its ColBERT-style late interaction works well for video
 - All three API models are 2x+ better than the best open-source option (X-CLIP at 0.470 NDCG@10)
