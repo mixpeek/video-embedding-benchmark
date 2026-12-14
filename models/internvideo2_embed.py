@@ -70,6 +70,8 @@ class InternVideo2Embedder(BaseEmbedder):
     display_name = "InternVideo2-Stage2 6B"
     dimensions = 768
     is_api = False
+    registry_id = "internvideo2-stage2-6b"
+    backend = "transformers (trust_remote_code), unpinned: the published row predates the registry pin"
 
     def __init__(self, num_frames: int = 4):
         self.num_frames = num_frames

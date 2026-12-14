@@ -1,0 +1,2503 @@
+{
+  "aggregated": {
+    "ndcg@1": {
+      "mean": 0.21111111111111114,
+      "std": 0.37001835122992693,
+      "n": 60
+    },
+    "ndcg@5": {
+      "mean": 0.19356163375472832,
+      "std": 0.1861981905719326,
+      "n": 60
+    },
+    "ndcg@10": {
+      "mean": 0.3163279768570977,
+      "std": 0.1881168595165971,
+      "n": 60
+    },
+    "recall@1": {
+      "mean": 0.075,
+      "std": 0.11456439237389598,
+      "n": 60
+    },
+    "recall@5": {
+      "mean": 0.225,
+      "std": 0.1920286436967152,
+      "n": 60
+    },
+    "recall@10": {
+      "mean": 0.49583333333333335,
+      "std": 0.18535813682946017,
+      "n": 60
+    },
+    "precision@5": {
+      "mean": 0.17999999999999997,
+      "std": 0.15362291495737215,
+      "n": 60
+    },
+    "map@10": {
+      "mean": 0.19932539682539685,
+      "std": 0.14365973747333616,
+      "n": 60
+    },
+    "mrr": {
+      "mean": 0.4658345358345358,
+      "std": 0.36486746861325897,
+      "n": 60
+    }
+  },
+  "by_query_type": {
+    "exact": {
+      "ndcg@1": {
+        "mean": 0.13333333333333336,
+        "std": 0.24494897427831783,
+        "n": 20
+      },
+      "ndcg@5": {
+        "mean": 0.16453202259051045,
+        "std": 0.20808367579127507,
+        "n": 20
+      },
+      "ndcg@10": {
+        "mean": 0.2757968216817758,
+        "std": 0.1997214808516402,
+        "n": 20
+      },
+      "recall@1": {
+        "mean": 0.075,
+        "std": 0.11456439237389598,
+        "n": 20
+      },
+      "recall@5": {
+        "mean": 0.225,
+        "std": 0.22220486043288976,
+        "n": 20
+      },
+      "recall@10": {
+        "mean": 0.4875,
+        "std": 0.23014940799402464,
+        "n": 20
+      },
+      "precision@5": {
+        "mean": 0.18000000000000002,
+        "std": 0.17776388834631177,
+        "n": 20
+      },
+      "map@10": {
+        "mean": 0.203015873015873,
+        "std": 0.1746919034111482,
+        "n": 20
+      },
+      "mrr": {
+        "mean": 0.44004329004329,
+        "std": 0.3770959927095772,
+        "n": 20
+      }
+    },
+    "partial": {
+      "ndcg@1": {
+        "mean": 0.09999999999999999,
+        "std": 0.23804761428476168,
+        "n": 20
+      },
+      "ndcg@5": {
+        "mean": 0.21074038092868794,
+        "std": 0.16892276118708965,
+        "n": 20
+      },
+      "ndcg@10": {
+        "mean": 0.29277280018216584,
+        "std": 0.15499833921036704,
+        "n": 20
+      },
+      "recall@1": {
+        "mean": 0.05,
+        "std": 0.1,
+        "n": 20
+      },
+      "recall@5": {
+        "mean": 0.3,
+        "std": 0.18708286933869703,
+        "n": 20
+      },
+      "recall@10": {
+        "mean": 0.5,
+        "std": 0.15811388300841897,
+        "n": 20
+      },
+      "precision@5": {
+        "mean": 0.24000000000000005,
+        "std": 0.14966629547095764,
+        "n": 20
+      },
+      "map@10": {
+        "mean": 0.1844444444444444,
+        "std": 0.09629878914152273,
+        "n": 20
+      },
+      "mrr": {
+        "mean": 0.4066666666666666,
+        "std": 0.30433899228035544,
+        "n": 20
+      }
+    },
+    "hard_negative": {
+      "ndcg@1": {
+        "mean": 0.4,
+        "std": 0.48989794855663565,
+        "n": 20
+      },
+      "ndcg@5": {
+        "mean": 0.20541249774498666,
+        "std": 0.17577631377059338,
+        "n": 20
+      },
+      "ndcg@10": {
+        "mean": 0.38041430870735127,
+        "std": 0.1895943686230242,
+        "n": 20
+      },
+      "recall@1": {
+        "mean": 0.1,
+        "std": 0.12247448713915891,
+        "n": 20
+      },
+      "recall@5": {
+        "mean": 0.15,
+        "std": 0.12247448713915891,
+        "n": 20
+      },
+      "recall@10": {
+        "mean": 0.5,
+        "std": 0.15811388300841897,
+        "n": 20
+      },
+      "precision@5": {
+        "mean": 0.12000000000000002,
+        "std": 0.09797958971132711,
+        "n": 20
+      },
+      "map@10": {
+        "mean": 0.21051587301587302,
+        "std": 0.14752407766037368,
+        "n": 20
+      },
+      "mrr": {
+        "mean": 0.5507936507936507,
+        "std": 0.39137849034014666,
+        "n": 20
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "q000",
+      "text": "Basketball players practicing layups and dribbling on an outdoor court",
+      "type": "exact",
+      "target_video": "v00",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.23426431136683007,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.25,
+        "precision@5": 0.0,
+        "map@10": 0.041666666666666664,
+        "mrr": 0.16666666666666666
+      },
+      "top_5_videos": [
+        "v11",
+        "v13",
+        "v09",
+        "v10",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.010569188743829727,
+        0.010194606147706509,
+        0.008921000175178051,
+        0.007431035861372948,
+        -0.00545766856521368
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q001",
+      "text": "People playing a competitive sport outdoors",
+      "type": "partial",
+      "target_video": "v00",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.25441880390707017,
+        "ndcg@10": 0.25441880390707017,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.25,
+        "precision@5": 0.2,
+        "map@10": 0.05,
+        "mrr": 0.2
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v13",
+        "v09",
+        "v00"
+      ],
+      "top_5_similarities": [
+        0.04219715669751167,
+        0.04094577580690384,
+        0.03966865688562393,
+        0.029923047870397568,
+        0.029352301731705666
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "query_id": "q002",
+      "text": "A chef rapidly slicing ingredients with a sharp knife",
+      "type": "hard_negative",
+      "target_video": "v00",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.11751610475642714,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.25,
+        "precision@5": 0.0,
+        "map@10": 0.027777777777777776,
+        "mrr": 0.1111111111111111
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v09",
+        "v13",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.08550789952278137,
+        0.07208085060119629,
+        0.06888310611248016,
+        0.06563428044319153,
+        0.05857181176543236
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q003",
+      "text": "Soccer players kicking a ball on a green grass field",
+      "type": "exact",
+      "target_video": "v01",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.0,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "precision@5": 0.0,
+        "map@10": 0.0,
+        "mrr": 0.09090909090909091
+      },
+      "top_5_videos": [
+        "v13",
+        "v09",
+        "v10",
+        "v16",
+        "v07"
+      ],
+      "top_5_similarities": [
+        0.04417509585618973,
+        0.041874803602695465,
+        0.03737663850188255,
+        0.03709132969379425,
+        0.02942238748073578
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q004",
+      "text": "People playing a competitive sport outdoors",
+      "type": "partial",
+      "target_video": "v01",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0848062679690234,
+        "ndcg@10": 0.0848062679690234,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.25,
+        "precision@5": 0.2,
+        "map@10": 0.05,
+        "mrr": 0.2
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v13",
+        "v09",
+        "v00"
+      ],
+      "top_5_similarities": [
+        0.04219715669751167,
+        0.04094577580690384,
+        0.03966865688562393,
+        0.029923047870397568,
+        0.029352301731705666
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q005",
+      "text": "A chef rapidly slicing ingredients with a sharp knife",
+      "type": "hard_negative",
+      "target_video": "v01",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.11751610475642714,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.25,
+        "precision@5": 0.0,
+        "map@10": 0.027777777777777776,
+        "mrr": 0.1111111111111111
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v09",
+        "v13",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.08550789952278137,
+        0.07208085060119629,
+        0.06888310611248016,
+        0.06563428044319153,
+        0.05857181176543236
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q006",
+      "text": "A swimmer doing freestyle strokes in a swimming pool with lane dividers",
+      "type": "exact",
+      "target_video": "v02",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.0,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "precision@5": 0.0,
+        "map@10": 0.0,
+        "mrr": 0.09090909090909091
+      },
+      "top_5_videos": [
+        "v10",
+        "v13",
+        "v09",
+        "v11",
+        "v18"
+      ],
+      "top_5_similarities": [
+        0.011392364278435707,
+        0.004109368659555912,
+        0.0033636949956417084,
+        -0.006080406717956066,
+        -0.006564500741660595
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q007",
+      "text": "People playing a competitive sport outdoors",
+      "type": "partial",
+      "target_video": "v02",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0848062679690234,
+        "ndcg@10": 0.0848062679690234,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.25,
+        "precision@5": 0.2,
+        "map@10": 0.05,
+        "mrr": 0.2
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v13",
+        "v09",
+        "v00"
+      ],
+      "top_5_similarities": [
+        0.04219715669751167,
+        0.04094577580690384,
+        0.03966865688562393,
+        0.029923047870397568,
+        0.029352301731705666
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q008",
+      "text": "A chef rapidly slicing ingredients with a sharp knife",
+      "type": "hard_negative",
+      "target_video": "v02",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.11751610475642714,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.25,
+        "precision@5": 0.0,
+        "map@10": 0.027777777777777776,
+        "mrr": 0.1111111111111111
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v09",
+        "v13",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.08550789952278137,
+        0.07208085060119629,
+        0.06888310611248016,
+        0.06563428044319153,
+        0.05857181176543236
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q009",
+      "text": "Runners sprinting on an athletic track during a race",
+      "type": "exact",
+      "target_video": "v03",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.06336908680171814,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.25,
+        "precision@5": 0.0,
+        "map@10": 0.025,
+        "mrr": 0.1
+      },
+      "top_5_videos": [
+        "v09",
+        "v13",
+        "v16",
+        "v18",
+        "v10"
+      ],
+      "top_5_similarities": [
+        0.029819242656230927,
+        0.024931374937295914,
+        0.02273188903927803,
+        0.02117626555263996,
+        0.020242059603333473
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q010",
+      "text": "People playing a competitive sport outdoors",
+      "type": "partial",
+      "target_video": "v03",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0848062679690234,
+        "ndcg@10": 0.0848062679690234,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.25,
+        "precision@5": 0.2,
+        "map@10": 0.05,
+        "mrr": 0.2
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v13",
+        "v09",
+        "v00"
+      ],
+      "top_5_similarities": [
+        0.04219715669751167,
+        0.04094577580690384,
+        0.03966865688562393,
+        0.029923047870397568,
+        0.029352301731705666
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q011",
+      "text": "A chef rapidly slicing ingredients with a sharp knife",
+      "type": "hard_negative",
+      "target_video": "v03",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.11751610475642714,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.25,
+        "precision@5": 0.0,
+        "map@10": 0.027777777777777776,
+        "mrr": 0.1111111111111111
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v09",
+        "v13",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.08550789952278137,
+        0.07208085060119629,
+        0.06888310611248016,
+        0.06563428044319153,
+        0.05857181176543236
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q012",
+      "text": "A person chopping vegetables with a knife on a wooden cutting board",
+      "type": "exact",
+      "target_video": "v04",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.13644276097706318,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.08571428571428572,
+        "mrr": 0.14285714285714285
+      },
+      "top_5_videos": [
+        "v13",
+        "v11",
+        "v10",
+        "v09",
+        "v02"
+      ],
+      "top_5_similarities": [
+        0.007553046103566885,
+        0.00574878603219986,
+        0.0019216667860746384,
+        -0.0031438637524843216,
+        -0.0032806331291794777
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q013",
+      "text": "Someone preparing food in a kitchen",
+      "type": "partial",
+      "target_video": "v04",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.300256414827296,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09722222222222221,
+        "mrr": 0.16666666666666666
+      },
+      "top_5_videos": [
+        "v10",
+        "v16",
+        "v09",
+        "v13",
+        "v00"
+      ],
+      "top_5_similarities": [
+        0.03875734284520149,
+        0.037227191030979156,
+        0.035322196781635284,
+        0.03485384210944176,
+        0.03359362110495567
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q014",
+      "text": "A technician carefully assembling small electronic parts by hand",
+      "type": "hard_negative",
+      "target_video": "v04",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.3903800499921017,
+        "ndcg@10": 0.5078961547485289,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3055555555555556,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v07",
+        "v13",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.05336948484182358,
+        0.03940355405211449,
+        0.038166310638189316,
+        0.03475654497742653,
+        0.03454321622848511
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q015",
+      "text": "Stirring food in a pot on a stovetop in a home kitchen",
+      "type": "exact",
+      "target_video": "v05",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0848062679690234,
+        "ndcg@10": 0.21416745823120745,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.75,
+        "precision@5": 0.2,
+        "map@10": 0.18055555555555555,
+        "mrr": 0.2
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v09",
+        "v13",
+        "v07"
+      ],
+      "top_5_similarities": [
+        0.052478887140750885,
+        0.04234427213668823,
+        0.0372437909245491,
+        0.02482464537024498,
+        0.021668357774615288
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q016",
+      "text": "Someone preparing food in a kitchen",
+      "type": "partial",
+      "target_video": "v05",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.14408020724940926,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09722222222222221,
+        "mrr": 0.16666666666666666
+      },
+      "top_5_videos": [
+        "v10",
+        "v16",
+        "v09",
+        "v13",
+        "v00"
+      ],
+      "top_5_similarities": [
+        0.03875734284520149,
+        0.037227191030979156,
+        0.035322196781635284,
+        0.03485384210944176,
+        0.03359362110495567
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q017",
+      "text": "A technician carefully assembling small electronic parts by hand",
+      "type": "hard_negative",
+      "target_video": "v05",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.3903800499921017,
+        "ndcg@10": 0.5078961547485289,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3055555555555556,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v07",
+        "v13",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.05336948484182358,
+        0.03940355405211449,
+        0.038166310638189316,
+        0.03475654497742653,
+        0.03454321622848511
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q018",
+      "text": "Pouring liquid batter into a baking pan for a cake",
+      "type": "exact",
+      "target_video": "v06",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0848062679690234,
+        "ndcg@10": 0.15787994214436843,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.12142857142857143,
+        "mrr": 0.2
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v10",
+        "v13",
+        "v07"
+      ],
+      "top_5_similarities": [
+        0.031205052509903908,
+        0.027926553040742874,
+        0.02650660276412964,
+        0.026057835668325424,
+        0.014450518414378166
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q019",
+      "text": "Someone preparing food in a kitchen",
+      "type": "partial",
+      "target_video": "v06",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.14408020724940926,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09722222222222221,
+        "mrr": 0.16666666666666666
+      },
+      "top_5_videos": [
+        "v10",
+        "v16",
+        "v09",
+        "v13",
+        "v00"
+      ],
+      "top_5_similarities": [
+        0.03875734284520149,
+        0.037227191030979156,
+        0.035322196781635284,
+        0.03485384210944176,
+        0.03359362110495567
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q020",
+      "text": "A technician carefully assembling small electronic parts by hand",
+      "type": "hard_negative",
+      "target_video": "v06",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.3903800499921017,
+        "ndcg@10": 0.5078961547485289,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3055555555555556,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v07",
+        "v13",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.05336948484182358,
+        0.03940355405211449,
+        0.038166310638189316,
+        0.03475654497742653,
+        0.03454321622848511
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q021",
+      "text": "A chef carefully arranging food on a plate in a restaurant kitchen",
+      "type": "exact",
+      "target_video": "v07",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.27104998455674273,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09126984126984126,
+        "mrr": 0.14285714285714285
+      },
+      "top_5_videos": [
+        "v18",
+        "v10",
+        "v13",
+        "v09",
+        "v02"
+      ],
+      "top_5_similarities": [
+        0.007897768169641495,
+        0.006264593452215195,
+        0.005175257101655006,
+        0.004744779318571091,
+        -0.0012563765048980713
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q022",
+      "text": "Someone preparing food in a kitchen",
+      "type": "partial",
+      "target_video": "v07",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.27606441417034105,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09722222222222221,
+        "mrr": 0.16666666666666666
+      },
+      "top_5_videos": [
+        "v10",
+        "v16",
+        "v09",
+        "v13",
+        "v00"
+      ],
+      "top_5_similarities": [
+        0.03875734284520149,
+        0.037227191030979156,
+        0.035322196781635284,
+        0.03485384210944176,
+        0.03359362110495567
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q023",
+      "text": "A technician carefully assembling small electronic parts by hand",
+      "type": "hard_negative",
+      "target_video": "v07",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.3903800499921017,
+        "ndcg@10": 0.5078961547485289,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3055555555555556,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v07",
+        "v13",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.05336948484182358,
+        0.03940355405211449,
+        0.038166310638189316,
+        0.03475654497742653,
+        0.03454321622848511
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q024",
+      "text": "A waterfall cascading over rocks surrounded by green vegetation",
+      "type": "exact",
+      "target_video": "v08",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.1383130657200343,
+        "ndcg@10": 0.21640116950897764,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.20833333333333331,
+        "mrr": 0.5
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v13",
+        "v07",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.07242417335510254,
+        0.06681570410728455,
+        0.06508257985115051,
+        0.06185333803296089,
+        0.06088969111442566
+      ],
+      "top_5_relevances": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q025",
+      "text": "A natural landscape with water or vegetation",
+      "type": "partial",
+      "target_video": "v08",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.20402386670186018,
+        "ndcg@10": 0.20402386670186018,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "precision@5": 0.4,
+        "map@10": 0.20833333333333331,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v07",
+        "v16",
+        "v09",
+        "v10",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.05368616804480553,
+        0.05328937619924545,
+        0.04327826201915741,
+        0.040815435349941254,
+        0.039658866822719574
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "query_id": "q026",
+      "text": "A quiet residential street with houses and parked cars",
+      "type": "hard_negative",
+      "target_video": "v08",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.3903800499921017,
+        "ndcg@10": 0.6595629128335778,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.75,
+        "precision@5": 0.2,
+        "map@10": 0.44047619047619047,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v13",
+        "v09",
+        "v04",
+        "v10",
+        "v16"
+      ],
+      "top_5_similarities": [
+        0.07852427661418915,
+        0.0745977908372879,
+        0.07035134732723236,
+        0.06628580391407013,
+        0.06358068436384201
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q027",
+      "text": "Ocean waves rolling and crashing onto a sandy beach shore",
+      "type": "exact",
+      "target_video": "v09",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.8368826909859715,
+        "ndcg@10": 0.8368826909859715,
+        "recall@1": 0.25,
+        "recall@5": 0.75,
+        "recall@10": 0.75,
+        "precision@5": 0.6,
+        "map@10": 0.525,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v09",
+        "v13",
+        "v16",
+        "v10",
+        "v11"
+      ],
+      "top_5_similarities": [
+        0.04878799617290497,
+        0.048457201570272446,
+        0.04194233566522598,
+        0.041250135749578476,
+        0.03244533762335777
+      ],
+      "top_5_relevances": [
+        2,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "query_id": "q028",
+      "text": "A natural landscape with water or vegetation",
+      "type": "partial",
+      "target_video": "v09",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.4232448892278954,
+        "ndcg@10": 0.4232448892278954,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "precision@5": 0.4,
+        "map@10": 0.20833333333333331,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v07",
+        "v16",
+        "v09",
+        "v10",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.05368616804480553,
+        0.05328937619924545,
+        0.04327826201915741,
+        0.040815435349941254,
+        0.039658866822719574
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "query_id": "q029",
+      "text": "A quiet residential street with houses and parked cars",
+      "type": "hard_negative",
+      "target_video": "v09",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.3903800499921017,
+        "ndcg@10": 0.6595629128335778,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.75,
+        "precision@5": 0.2,
+        "map@10": 0.44047619047619047,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v13",
+        "v09",
+        "v04",
+        "v10",
+        "v16"
+      ],
+      "top_5_similarities": [
+        0.07852427661418915,
+        0.0745977908372879,
+        0.07035134732723236,
+        0.06628580391407013,
+        0.06358068436384201
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q030",
+      "text": "Sunlight filtering through tall trees in a dense green forest",
+      "type": "exact",
+      "target_video": "v10",
+      "metrics": {
+        "ndcg@1": 0.3333333333333333,
+        "ndcg@5": 0.502461088842563,
+        "ndcg@10": 0.5805491926315064,
+        "recall@1": 0.25,
+        "recall@5": 0.5,
+        "recall@10": 0.75,
+        "precision@5": 0.4,
+        "map@10": 0.5,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v11",
+        "v18",
+        "v13",
+        "v10",
+        "v07"
+      ],
+      "top_5_similarities": [
+        0.028556521981954575,
+        0.02729068137705326,
+        0.027245741337537766,
+        0.024892527610063553,
+        0.02328944206237793
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "query_id": "q031",
+      "text": "A natural landscape with water or vegetation",
+      "type": "partial",
+      "target_video": "v10",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.3928505775795454,
+        "ndcg@10": 0.3928505775795454,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "precision@5": 0.4,
+        "map@10": 0.20833333333333331,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v07",
+        "v16",
+        "v09",
+        "v10",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.05368616804480553,
+        0.05328937619924545,
+        0.04327826201915741,
+        0.040815435349941254,
+        0.039658866822719574
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "query_id": "q032",
+      "text": "A quiet residential street with houses and parked cars",
+      "type": "hard_negative",
+      "target_video": "v10",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.3903800499921017,
+        "ndcg@10": 0.6595629128335778,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.75,
+        "precision@5": 0.2,
+        "map@10": 0.44047619047619047,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v13",
+        "v09",
+        "v04",
+        "v10",
+        "v16"
+      ],
+      "top_5_similarities": [
+        0.07852427661418915,
+        0.0745977908372879,
+        0.07035134732723236,
+        0.06628580391407013,
+        0.06358068436384201
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q033",
+      "text": "Birds perched on branches and flying between trees",
+      "type": "exact",
+      "target_video": "v11",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.17921962340786599,
+        "ndcg@10": 0.17921962340786599,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "precision@5": 0.4,
+        "map@10": 0.1625,
+        "mrr": 0.25
+      },
+      "top_5_videos": [
+        "v16",
+        "v13",
+        "v12",
+        "v10",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.058518923819065094,
+        0.04756450653076172,
+        0.042840104550123215,
+        0.039007216691970825,
+        0.03817679360508919
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "query_id": "q034",
+      "text": "A natural landscape with water or vegetation",
+      "type": "partial",
+      "target_video": "v11",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.20402386670186018,
+        "ndcg@10": 0.20402386670186018,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "precision@5": 0.4,
+        "map@10": 0.20833333333333331,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v07",
+        "v16",
+        "v09",
+        "v10",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.05368616804480553,
+        0.05328937619924545,
+        0.04327826201915741,
+        0.040815435349941254,
+        0.039658866822719574
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "query_id": "q035",
+      "text": "A quiet residential street with houses and parked cars",
+      "type": "hard_negative",
+      "target_video": "v11",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.3903800499921017,
+        "ndcg@10": 0.6595629128335778,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.75,
+        "precision@5": 0.2,
+        "map@10": 0.44047619047619047,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v13",
+        "v09",
+        "v04",
+        "v10",
+        "v16"
+      ],
+      "top_5_similarities": [
+        0.07852427661418915,
+        0.0745977908372879,
+        0.07035134732723236,
+        0.06628580391407013,
+        0.06358068436384201
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q036",
+      "text": "Cars and buses moving through a busy city street intersection",
+      "type": "exact",
+      "target_video": "v12",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.10961051126301759,
+        "ndcg@10": 0.3709559084461334,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.75,
+        "precision@5": 0.2,
+        "map@10": 0.2138888888888889,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v07",
+        "v16",
+        "v13",
+        "v09",
+        "v17"
+      ],
+      "top_5_similarities": [
+        0.05500129982829094,
+        0.042959220707416534,
+        0.04039938375353813,
+        0.040311992168426514,
+        0.030908597633242607
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q037",
+      "text": "A busy scene in a modern city",
+      "type": "partial",
+      "target_video": "v12",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.19441677923204098,
+        "ndcg@10": 0.39239308961343866,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.75,
+        "precision@5": 0.4,
+        "map@10": 0.26666666666666666,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v13",
+        "v10",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.04937892034649849,
+        0.046674348413944244,
+        0.04313412308692932,
+        0.04149681329727173,
+        0.037168506532907486
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q038",
+      "text": "A calm lake reflecting mountains in the distance",
+      "type": "hard_negative",
+      "target_video": "v12",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.24630238874073,
+        "ndcg@10": 0.3638184934971571,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.18055555555555555,
+        "mrr": 0.5
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v04",
+        "v07",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.06661666184663773,
+        0.045637257397174835,
+        0.04076775908470154,
+        0.03969954699277878,
+        0.0383596196770668
+      ],
+      "top_5_relevances": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q039",
+      "text": "Pedestrians walking on a crowded city sidewalk near shops",
+      "type": "exact",
+      "target_video": "v13",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.2832400663165278,
+        "ndcg@10": 0.36132817010547114,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.14583333333333331,
+        "mrr": 0.25
+      },
+      "top_5_videos": [
+        "v09",
+        "v16",
+        "v10",
+        "v13",
+        "v02"
+      ],
+      "top_5_similarities": [
+        0.04602054879069328,
+        0.04250501096248627,
+        0.04065026342868805,
+        0.018243491649627686,
+        0.014555429108440876
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "query_id": "q040",
+      "text": "A busy scene in a modern city",
+      "type": "partial",
+      "target_video": "v13",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.41363780175807613,
+        "ndcg@10": 0.47962990521854204,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.75,
+        "precision@5": 0.4,
+        "map@10": 0.26666666666666666,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v13",
+        "v10",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.04937892034649849,
+        0.046674348413944244,
+        0.04313412308692932,
+        0.04149681329727173,
+        0.037168506532907486
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q041",
+      "text": "A calm lake reflecting mountains in the distance",
+      "type": "hard_negative",
+      "target_video": "v13",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.24630238874073,
+        "ndcg@10": 0.3638184934971571,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.18055555555555555,
+        "mrr": 0.5
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v04",
+        "v07",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.06661666184663773,
+        0.045637257397174835,
+        0.04076775908470154,
+        0.03969954699277878,
+        0.0383596196770668
+      ],
+      "top_5_relevances": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q042",
+      "text": "A construction site with cranes and scaffolding on a building",
+      "type": "exact",
+      "target_video": "v14",
+      "metrics": {
+        "ndcg@1": 0.3333333333333333,
+        "ndcg@5": 0.30402729049505856,
+        "ndcg@10": 0.5382916018618886,
+        "recall@1": 0.25,
+        "recall@5": 0.5,
+        "recall@10": 0.75,
+        "precision@5": 0.4,
+        "map@10": 0.475,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v13",
+        "v09",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "top_5_similarities": [
+        0.03641517460346222,
+        0.026557575911283493,
+        0.024696417152881622,
+        0.018355902284383774,
+        0.010491512715816498
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q043",
+      "text": "A busy scene in a modern city",
+      "type": "partial",
+      "target_video": "v14",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.36402931517008774,
+        "ndcg@10": 0.43002141863055365,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.75,
+        "precision@5": 0.4,
+        "map@10": 0.26666666666666666,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v13",
+        "v10",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.04937892034649849,
+        0.046674348413944244,
+        0.04313412308692932,
+        0.04149681329727173,
+        0.037168506532907486
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "query_id": "q044",
+      "text": "A calm lake reflecting mountains in the distance",
+      "type": "hard_negative",
+      "target_video": "v14",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.24630238874073,
+        "ndcg@10": 0.3638184934971571,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.18055555555555555,
+        "mrr": 0.5
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v04",
+        "v07",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.06661666184663773,
+        0.045637257397174835,
+        0.04076775908470154,
+        0.03969954699277878,
+        0.0383596196770668
+      ],
+      "top_5_relevances": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q045",
+      "text": "A city skyline with tall buildings seen from a distance at dusk",
+      "type": "exact",
+      "target_video": "v15",
+      "metrics": {
+        "ndcg@1": 0.3333333333333333,
+        "ndcg@5": 0.3288315337890528,
+        "ndcg@10": 0.40190520796439777,
+        "recall@1": 0.25,
+        "recall@5": 0.5,
+        "recall@10": 0.75,
+        "precision@5": 0.4,
+        "map@10": 0.5238095238095237,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v13",
+        "v18",
+        "v14",
+        "v10",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.022511262446641922,
+        0.00775398313999176,
+        0.004405875690281391,
+        -0.003711540251970291,
+        -0.0038901055231690407
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q046",
+      "text": "A busy scene in a modern city",
+      "type": "partial",
+      "target_video": "v15",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.19441677923204098,
+        "ndcg@10": 0.2604088826925069,
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@10": 0.75,
+        "precision@5": 0.4,
+        "map@10": 0.26666666666666666,
+        "mrr": 0.3333333333333333
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v13",
+        "v10",
+        "v14"
+      ],
+      "top_5_similarities": [
+        0.04937892034649849,
+        0.046674348413944244,
+        0.04313412308692932,
+        0.04149681329727173,
+        0.037168506532907486
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "query_id": "q047",
+      "text": "A calm lake reflecting mountains in the distance",
+      "type": "hard_negative",
+      "target_video": "v15",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.24630238874073,
+        "ndcg@10": 0.3638184934971571,
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.18055555555555555,
+        "mrr": 0.5
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v04",
+        "v07",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.06661666184663773,
+        0.045637257397174835,
+        0.04076775908470154,
+        0.03969954699277878,
+        0.0383596196770668
+      ],
+      "top_5_relevances": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q048",
+      "text": "Hands typing rapidly on a laptop keyboard at a desk",
+      "type": "exact",
+      "target_video": "v16",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.2976333981685482,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09166666666666667,
+        "mrr": 0.16666666666666666
+      },
+      "top_5_videos": [
+        "v09",
+        "v13",
+        "v11",
+        "v07",
+        "v10"
+      ],
+      "top_5_similarities": [
+        0.03811337426304817,
+        0.034578822553157806,
+        0.03007989376783371,
+        0.029582807794213295,
+        0.02853085845708847
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q049",
+      "text": "Someone working with electronic equipment or computers",
+      "type": "partial",
+      "target_video": "v16",
+      "metrics": {
+        "ndcg@1": 1.0,
+        "ndcg@5": 0.6576630675781056,
+        "ndcg@10": 0.7210321543798236,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v07",
+        "v10",
+        "v13",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.04300495982170105,
+        0.04041438549757004,
+        0.04035466909408569,
+        0.03945876657962799,
+        0.03165379911661148
+      ],
+      "top_5_relevances": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q050",
+      "text": "A baker using a mixer to blend ingredients in a bowl",
+      "type": "hard_negative",
+      "target_video": "v16",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.2532778777010656,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09821428571428571,
+        "mrr": 0.14285714285714285
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v10",
+        "v14",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.056287623941898346,
+        0.03709440678358078,
+        0.028131039813160896,
+        0.018098175525665283,
+        0.014840641990303993
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q051",
+      "text": "A person soldering electronic components onto a circuit board",
+      "type": "exact",
+      "target_video": "v17",
+      "metrics": {
+        "ndcg@1": 0.3333333333333333,
+        "ndcg@5": 0.21922102252603518,
+        "ndcg@10": 0.28521312598650106,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3055555555555556,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v13",
+        "v10",
+        "v11"
+      ],
+      "top_5_similarities": [
+        0.07933840900659561,
+        0.07309842109680176,
+        0.07095028460025787,
+        0.06913821399211884,
+        0.06384538859128952
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q052",
+      "text": "Someone working with electronic equipment or computers",
+      "type": "partial",
+      "target_video": "v17",
+      "metrics": {
+        "ndcg@1": 0.3333333333333333,
+        "ndcg@5": 0.21922102252603518,
+        "ndcg@10": 0.2825901093277533,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v07",
+        "v10",
+        "v13",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.04300495982170105,
+        0.04041438549757004,
+        0.04035466909408569,
+        0.03945876657962799,
+        0.03165379911661148
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q053",
+      "text": "A baker using a mixer to blend ingredients in a bowl",
+      "type": "hard_negative",
+      "target_video": "v17",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.2532778777010656,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09821428571428571,
+        "mrr": 0.14285714285714285
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v10",
+        "v14",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.056287623941898346,
+        0.03709440678358078,
+        0.028131039813160896,
+        0.018098175525665283,
+        0.014840641990303993
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q054",
+      "text": "A 3D printer extruding filament to create a plastic object",
+      "type": "exact",
+      "target_video": "v18",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.07808810378894336,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.25,
+        "precision@5": 0.0,
+        "map@10": 0.041666666666666664,
+        "mrr": 0.16666666666666666
+      },
+      "top_5_videos": [
+        "v13",
+        "v10",
+        "v09",
+        "v04",
+        "v11"
+      ],
+      "top_5_similarities": [
+        0.026730887591838837,
+        0.0057920850813388824,
+        0.0034805545583367348,
+        -0.0011403653770685196,
+        -0.003027902916073799
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q055",
+      "text": "Someone working with electronic equipment or computers",
+      "type": "partial",
+      "target_video": "v18",
+      "metrics": {
+        "ndcg@1": 0.3333333333333333,
+        "ndcg@5": 0.21922102252603518,
+        "ndcg@10": 0.40932828293118956,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v07",
+        "v10",
+        "v13",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.04300495982170105,
+        0.04041438549757004,
+        0.04035466909408569,
+        0.03945876657962799,
+        0.03165379911661148
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q056",
+      "text": "A baker using a mixer to blend ingredients in a bowl",
+      "type": "hard_negative",
+      "target_video": "v18",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.2532778777010656,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09821428571428571,
+        "mrr": 0.14285714285714285
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v10",
+        "v14",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.056287623941898346,
+        0.03709440678358078,
+        0.028131039813160896,
+        0.018098175525665283,
+        0.014840641990303993
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q057",
+      "text": "A small robot moving and responding on a tabletop",
+      "type": "exact",
+      "target_video": "v19",
+      "metrics": {
+        "ndcg@1": 0.3333333333333333,
+        "ndcg@5": 0.21922102252603518,
+        "ndcg@10": 0.2922946967013802,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3214285714285714,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v10",
+        "v13",
+        "v09",
+        "v07"
+      ],
+      "top_5_similarities": [
+        0.058947816491127014,
+        0.052570540457963943,
+        0.049354664981365204,
+        0.048434723168611526,
+        0.04688018560409546
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q058",
+      "text": "Someone working with electronic equipment or computers",
+      "type": "partial",
+      "target_video": "v19",
+      "metrics": {
+        "ndcg@1": 0.3333333333333333,
+        "ndcg@5": 0.21922102252603518,
+        "ndcg@10": 0.2825901093277533,
+        "recall@1": 0.25,
+        "recall@5": 0.25,
+        "recall@10": 0.5,
+        "precision@5": 0.2,
+        "map@10": 0.3,
+        "mrr": 1.0
+      },
+      "top_5_videos": [
+        "v16",
+        "v07",
+        "v10",
+        "v13",
+        "v09"
+      ],
+      "top_5_similarities": [
+        0.04300495982170105,
+        0.04041438549757004,
+        0.04035466909408569,
+        0.03945876657962799,
+        0.03165379911661148
+      ],
+      "top_5_relevances": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "query_id": "q059",
+      "text": "A baker using a mixer to blend ingredients in a bowl",
+      "type": "hard_negative",
+      "target_video": "v19",
+      "metrics": {
+        "ndcg@1": 0.0,
+        "ndcg@5": 0.0,
+        "ndcg@10": 0.2532778777010656,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "precision@5": 0.0,
+        "map@10": 0.09821428571428571,
+        "mrr": 0.14285714285714285
+      },
+      "top_5_videos": [
+        "v16",
+        "v09",
+        "v10",
+        "v14",
+        "v13"
+      ],
+      "top_5_similarities": [
+        0.056287623941898346,
+        0.03709440678358078,
+        0.028131039813160896,
+        0.018098175525665283,
+        0.014840641990303993
+      ],
+      "top_5_relevances": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "latency": {
+    "video_embed_ms": {
+      "median": 11222.213707864285,
+      "p95": 24579.008364351466,
+      "mean": 13239.820977090858,
+      "total": 264796.41954181716
+    },
+    "text_embed_ms": {
+      "median": 0.0,
+      "p95": 0.0,
+      "mean": 0.0
+    }
+  },
+  "model_info": {
+    "name": "siglip2_so400m_oldpadding",
+    "display_name": "SigLIP 2 SO400M (frame-avg)",
+    "dimensions": 1152,
+    "is_api": false,
+    "model": {
+      "registry_id": "siglip2-so400m-patch14-384",
+      "registry_url": "https://mixpeek.com/models/siglip2-so400m-patch14-384",
+      "weights": "hf://google/siglip2-so400m-patch14-384@e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+      "backend": "minipeek SiglipEmbedder (transformers)"
+    },
+    "vector_bytes": 4608,
+    "videos_embedded": 20,
+    "queries_embedded": 60
+  },
+  "errors": []
+}

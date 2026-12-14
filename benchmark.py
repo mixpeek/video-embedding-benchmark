@@ -205,6 +205,17 @@ def compute_all_metrics(
 # Model loading
 # ---------------------------------------------------------------------------
 
+def model_identity(model) -> dict:
+    """The model's Mixpeek-registry identity (id, page, pinned weights) and what ran it."""
+    from models import registry
+
+    try:
+        return registry.identity(model.registry_id, model.backend)
+    except Exception as e:  # offline: still record the id the adapter declares
+        return {"registry_id": model.registry_id, "backend": model.backend,
+                "lookup_error": f"{type(e).__name__}: {e}"[:200]}
+
+
 def load_model(name: str):
     if name == "gemini" or name == "gemini2_preview":
         # gemini-embedding-2-preview (the endpoint the initial release actually
@@ -334,6 +345,7 @@ def run_benchmark(model_name: str) -> dict:
         "display_name": model.display_name,
         "dimensions": model.dimensions,
         "is_api": model.is_api,
+        "model": model_identity(model),
         "vector_bytes": model.dimensions * 4,
         "videos_embedded": len(video_vectors),
         "queries_embedded": len(query_vectors),
@@ -538,6 +550,7 @@ def run_stores_benchmark(model_name: str) -> dict:
         },
         "model_info": {
             "name": model.name,
+            "model": model_identity(model),
             "display_name": model.display_name,
             "dimensions": model.dimensions,
             "is_api": model.is_api,

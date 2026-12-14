@@ -14,11 +14,11 @@ BAR_BG = (25, 25, 38)
 
 # Model data (NDCG@10)
 models = [
-    ("Gemini Embedding 2", 0.769, ACCENT),
+    ("SigLIP 2 (frame-avg)", 0.794, ACCENT),
+    ("Gemini Embedding 2", 0.764, ACCENT),
     ("Marengo 2.7", 0.760, ACCENT),
     ("Wholembed v3", 0.757, ACCENT),
-    ("X-CLIP Base", 0.470, (75, 85, 120)),
-    ("SigLIP 2", 0.325, (55, 60, 85)),
+    ("X-CLIP Base", 0.486, (75, 85, 120)),
     ("InternVideo2 6B", 0.302, (55, 60, 85)),
 ]
 
@@ -109,9 +109,8 @@ draw.text((WIDTH - 280, HEIGHT - 32), "CC0 dataset  |  MIT benchmark code", fill
 
 # Key insight callout (top right)
 draw.rounded_rectangle([(WIDTH - 340, 50), (WIDTH - 60, 120)], radius=8, fill=(20, 20, 35))
-draw.text((WIDTH - 325, 60), "Top 3 API models within", fill=TEXT_DIM, font=font_small)
-draw.text((WIDTH - 325, 78), "0.012 NDCG@10 of each other", fill=ACCENT2, font=font_label)
-draw.text((WIDTH - 325, 98), "2x gap to best open-source", fill=TEXT_DIM, font=font_small)
+draw.text((WIDTH - 325, 60), "Open SigLIP 2, 8 frames averaged:", fill=TEXT_DIM, font=font_small)
+draw.text((WIDTH - 325, 78), "+0.030 NDCG@10 over best API", fill=ACCENT2, font=font_label)
 
 out_path = os.path.join(os.path.dirname(__file__), "hero.png")
 img.save(out_path, "PNG", quality=95)

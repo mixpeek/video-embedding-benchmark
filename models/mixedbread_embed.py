@@ -37,6 +37,7 @@ class MixedbreadEmbedder(BaseEmbedder):
     display_name = "Mixedbread Wholembed v3"
     dimensions = 1  # Not applicable — late-interaction model
     is_api = True
+    backend = "hosted API"  # not in the Mixpeek model registry
 
     def __init__(self):
         self.api_key = os.environ.get("MIXEDBREAD_API_KEY")

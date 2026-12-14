@@ -53,8 +53,12 @@ class XCLIPEmbedder(BaseEmbedder):
     display_name = "X-CLIP Base (temporal)"
     dimensions = 512
     is_api = False
+    registry_id = "xclip-base-patch32"
+    backend = "transformers XCLIPModel"
 
     def __init__(self, num_frames: int = 8):
+        from . import registry
+
         self.num_frames = num_frames
         self.device = (
             "cuda" if torch.cuda.is_available()
@@ -62,11 +66,12 @@ class XCLIPEmbedder(BaseEmbedder):
             else "cpu"
         )
 
-        model_name = "microsoft/xclip-base-patch32"
-        print(f"Loading X-CLIP Base on {self.device}...")
-        self.model = XCLIPModel.from_pretrained(model_name).to(self.device).eval()
-        self.video_processor = VideoMAEImageProcessor.from_pretrained(model_name)
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        # The repo and commit the Mixpeek model registry pins for this id
+        model_name, rev = registry.weights(self.registry_id)
+        print(f"Loading X-CLIP Base ({model_name}@{rev[:7]}) on {self.device}...")
+        self.model = XCLIPModel.from_pretrained(model_name, revision=rev).to(self.device).eval()
+        self.video_processor = VideoMAEImageProcessor.from_pretrained(model_name, revision=rev)
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name, revision=rev)
 
         # Pre-compute neutral prompt for standalone video embedding
         self._neutral_text = self.tokenizer(

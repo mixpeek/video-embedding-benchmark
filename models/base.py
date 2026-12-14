@@ -24,6 +24,8 @@ class BaseEmbedder(ABC):
     display_name: str  # e.g. "Gemini Embedding 2"
     dimensions: int
     is_api: bool  # True for cloud APIs, False for local models
+    registry_id: str | None = None  # id at https://mixpeek.com/models, None when not listed
+    backend: str = "adapter"  # what ran the model, recorded in results
 
     @abstractmethod
     def embed_video(self, video_path: Path) -> EmbeddingResult:

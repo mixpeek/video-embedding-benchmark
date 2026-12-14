@@ -1,21 +1,26 @@
 """SigLIP 2 SO400M adapter (local, open-source, frame-based).
 
-This is an image-text model — no native video understanding. We embed videos
-by sampling N frames and mean-pooling the frame embeddings. This serves as a
-baseline to show the gap between frame-sampling and temporal video models.
+This is an image-text model with no native video understanding. We embed videos by
+sampling N frames and mean-pooling the frame embeddings, a baseline that shows the gap
+between frame sampling and temporal video models.
 
-Requires: pip install transformers torch Pillow
-GPU recommended, works on CPU/MPS.
+The model is registry id `siglip2-so400m-patch14-384` at the commit the Mixpeek model
+registry pins, run through minipeek's SigLIP embedder. That embedder pads query text to
+64 tokens, as SigLIP was trained; the original adapter padded to the longest text in the
+batch, which for a single query means no padding, and scored lower (see README).
+
+Requires: pip install -r requirements.txt (minipeek, transformers, torch, Pillow).
+GPU not needed; runs on CPU.
 """
 
+import io
 import time
 from pathlib import Path
 
 import numpy as np
-import torch
 from PIL import Image
-from transformers import AutoModel, AutoProcessor
 
+from . import registry
 from .base import BaseEmbedder, EmbeddingResult
 
 try:
@@ -24,6 +29,8 @@ try:
 except ImportError:
     HAS_DECORD = False
     import cv2
+
+REGISTRY_ID = "siglip2-so400m-patch14-384"
 
 
 def extract_pil_frames(video_path: Path, num_frames: int = 8) -> list[Image.Image]:
@@ -48,60 +55,40 @@ def extract_pil_frames(video_path: Path, num_frames: int = 8) -> list[Image.Imag
         return pil_frames
 
 
+def _png(image: Image.Image) -> bytes:
+    buf = io.BytesIO()
+    image.save(buf, format="PNG")  # lossless, so the model sees the decoded frame
+    return buf.getvalue()
+
+
 class SigLIPEmbedder(BaseEmbedder):
     name = "siglip2_so400m"
     display_name = "SigLIP 2 SO400M (frame-avg)"
     dimensions = 1152
     is_api = False
+    registry_id = REGISTRY_ID
+    backend = "minipeek SiglipEmbedder (transformers)"
 
     def __init__(self, num_frames: int = 8):
+        from minipeek.embed import SiglipEmbedder as MinipeekSiglip
+
         self.num_frames = num_frames
-        self.device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-
-        model_name = "google/siglip2-so400m-patch14-384"
-        print(f"Loading SigLIP 2 SO400M on {self.device}...")
-
-        self.model = AutoModel.from_pretrained(model_name).to(self.device).eval()
-        self.processor = AutoProcessor.from_pretrained(model_name)
-
-    def _embed_images(self, images: list[Image.Image]) -> np.ndarray:
-        """Embed a batch of PIL images. Returns (N, dim) array."""
-        inputs = self.processor(images=images, return_tensors="pt", padding=True).to(self.device)
-        with torch.no_grad():
-            outputs = self.model.get_image_features(**inputs)
-        return outputs.cpu().numpy().astype(np.float32)
+        print(f"Loading {REGISTRY_ID} at its registry-pinned commit through minipeek...")
+        self.model = MinipeekSiglip(registry.snapshot(REGISTRY_ID))
 
     def embed_video(self, video_path: Path) -> EmbeddingResult:
         start = time.perf_counter()
-
         frames = extract_pil_frames(video_path, self.num_frames)
-        frame_embeddings = self._embed_images(frames)
-
+        frame_embeddings = self.model.image([_png(f) for f in frames])
         # Mean-pool frame embeddings into a single video vector
         vec = frame_embeddings.mean(axis=0)
-
         latency_ms = (time.perf_counter() - start) * 1000
-
-        return EmbeddingResult(
-            vector=self.normalize(vec),
-            latency_ms=latency_ms,
-            model_name=self.name,
-            input_type="video",
-        )
+        return EmbeddingResult(vector=self.normalize(vec), latency_ms=latency_ms,
+                               model_name=self.name, input_type="video")
 
     def embed_text(self, text: str) -> EmbeddingResult:
         start = time.perf_counter()
-
-        inputs = self.processor(text=[text], return_tensors="pt", padding=True).to(self.device)
-        with torch.no_grad():
-            outputs = self.model.get_text_features(**inputs)
-
-        vec = outputs.squeeze().cpu().numpy().astype(np.float32)
+        vec = self.model.text([text], role="query")[0].astype(np.float32)
         latency_ms = (time.perf_counter() - start) * 1000
-
-        return EmbeddingResult(
-            vector=self.normalize(vec),
-            latency_ms=latency_ms,
-            model_name=self.name,
-            input_type="text",
-        )
+        return EmbeddingResult(vector=self.normalize(vec), latency_ms=latency_ms,
+                               model_name=self.name, input_type="text")

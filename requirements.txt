@@ -7,6 +7,10 @@ transformers>=4.40.0
 Pillow>=10.0.0
 numpy>=1.24.0
 requests>=2.31.0
+huggingface_hub>=0.20
+# Model identity from the Mixpeek model registry, and the SigLIP embedder (models/registry.py);
+# minipeek main is the first with the registry lookup, pinned until a release includes it
+minipeek[models] @ git+https://github.com/mixpeek/minipeek@c507014ff616e0decfa043203e4c47cd3d6b065d
 tqdm>=4.66.0
 tabulate>=0.9.0
 decord>=0.6.0

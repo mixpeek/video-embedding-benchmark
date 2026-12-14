@@ -6,42 +6,43 @@ A head-to-head comparison of multimodal embedding models for text-to-video retri
 
 | Model | Dims | NDCG@5 | NDCG@10 | R@1 | R@5 | MRR | mAP@10 | Latency (ms) | Vec Size |
 |-------|------|--------|---------|-----|-----|-----|--------|-------------|----------|
-| **Gemini Embedding 2** | 3072 | 0.671 | **0.764** | 0.200 | 0.679 | 0.896 | 0.702 | 2094 | 12,288 B |
-| **Twelve Labs Marengo 2.7**\* | 1024 | **0.721** | 0.760 | **0.250** | **0.743** | **1.000** | **0.737** | 18148 | 4,096 B |
+| **SigLIP 2 SO400M (frame-avg)**† | 1152 | 0.707 | **0.794** | 0.242 | 0.696 | 0.983 | **0.747** | 14808 (CPU) | 4,608 B |
+| **Gemini Embedding 2** | 3072 | 0.671 | 0.764 | 0.200 | 0.679 | 0.896 | 0.702 | 2094 | 12,288 B |
+| **Twelve Labs Marengo 2.7**\* | 1024 | **0.721** | 0.760 | **0.250** | **0.743** | **1.000** | 0.737 | 18148 | 4,096 B |
 | **Mixedbread Wholembed v3**\*\* | ColBERT | 0.644 | 0.757 | 0.216 | 0.649 | 0.932 | 0.688 | 500 | N/A |
-| X-CLIP Base (temporal) | 512 | 0.327 | 0.470 | 0.067 | 0.367 | 0.520 | 0.338 | 192 | 2,048 B |
-| SigLIP 2 SO400M (frame-avg) | 1152 | 0.202 | 0.325 | 0.075 | 0.237 | 0.466 | 0.204 | 636 | 4,608 B |
+| X-CLIP Base (temporal)† | 512 | 0.325 | 0.486 | 0.067 | 0.371 | 0.520 | 0.349 | 3259 (CPU) | 2,048 B |
 | InternVideo2-Stage2 6B | 768 | 0.186 | 0.302 | 0.046 | 0.237 | 0.405 | 0.170 | 24817 | 3,072 B |
 
 \* *Marengo results based on 34/60 queries (56%) due to Twelve Labs free-tier daily rate limit (50 req/day). Full results pending re-run.*
 \*\* *Mixedbread results based on 37/60 queries (62%) due to rate limiting. Uses Stores API (ColBERT-style late interaction) — no single embedding vector.*
 
+† *SigLIP 2 and X-CLIP re-run December 2026 at the weights the [Mixpeek model registry](https://mixpeek.com/models) pins, on CPU (Apple M3 Ultra), so their latency is not comparable with the GPU and API rows. SigLIP 2 now runs through [minipeek](https://github.com/mixpeek/minipeek)'s SigLIP embedder, which pads query text to 64 tokens as SigLIP was trained. The August adapter padded to the longest text in the batch, which for a single query means no padding, and scored NDCG@10 0.325. Run the old way on the same pinned weights it scores 0.316 ([results/audit/siglip_padding_ablation.py](results/audit/siglip_padding_ablation.py)), so the padding accounts for the change. X-CLIP moved from 0.470 to 0.486 at the pinned commit.*
+
 *Gemini row re-run August 2026. The key exposes three Gemini embedding ids, but on video they reduce to this one row: `gemini-embedding-2-preview` returns byte-identical embeddings to `gemini-embedding-2` (cosine 1.0), and `gemini-embedding-001` is text-only and cannot embed video. Evidence and coverage in [results/GEMINI-GENERATIONS.md](results/GEMINI-GENERATIONS.md).*
 
 **Key takeaways:**
-- The top 3 are all API models — Gemini, Marengo, and Mixedbread cluster tightly at NDCG@10 0.757–0.764
+- With its text encoded as it was trained, open-weights SigLIP 2 SO400M, averaging 8 frames, has the highest NDCG@10 (0.794) and mAP@10 (0.747) here, ahead of the three API models, which cluster at 0.757 to 0.764. The clips are short (10 s or less) and visually distinct, which suits frame sampling; this set does not show how it holds on longer or more temporal video
 - Marengo's perfect MRR means the correct video was *always* ranked #1 across all 34 evaluated queries — remarkable for a video-specialist model
 - Mixedbread Wholembed v3 is a strong third at NDCG@10=0.757 with perfect MRR on hard negatives (1.000) — its ColBERT-style late interaction works well for video
-- All three API models are 2x+ better than the best open-source option (X-CLIP at 0.470 NDCG@10)
-- X-CLIP is the best open-source model despite being the smallest (512d) — temporal cross-frame attention matters more than model size
+- X-CLIP (0.486), with temporal cross-frame attention, scores well below frame-averaged SigLIP 2 on this set
 - InternVideo2 6B underperforms despite being 12x larger than X-CLIP — its Stage2 checkpoint is optimized for multimodal pretraining, not zero-shot retrieval
-- Frame-averaging (SigLIP) is a poor proxy for video understanding — temporal structure matters
-- Latency varies wildly: X-CLIP at 192ms (local GPU) vs Marengo at 18s (API processing). Mixedbread query latency is 500ms but requires upfront video upload
+- Preprocessing details move results more than architecture here: SigLIP 2's text padding alone took it from last to first among the scored rows
+- Latency varies widely: API models from 2 s (Gemini) to 18 s (Marengo, API processing); the December local rows are CPU-only. Mixedbread query latency is 500ms but requires upfront video upload
 - Mixedbread's Stores-based approach is architecturally different — you upload videos once and search via API, no embedding vectors to manage
 
 **Pending:** Amazon Nova Multimodal (need Bedrock model access). Marengo re-run for remaining 26 queries after rate limit reset.
 
 ## Models Under Test
 
-| # | Model | Provider | Dims | Video Native | Type | Status |
-|---|-------|----------|------|-------------|------|--------|
-| 1 | **Gemini Embedding 2** | Google | 768–3072 (Matryoshka) | Yes | API | Done |
-| 2 | **Twelve Labs Marengo 2.7** | Twelve Labs | 1024 | Yes | API | Partial (34/60 queries) |
-| 3 | **Mixedbread Wholembed v3** | Mixedbread | ColBERT (late interaction) | Yes | API (Stores) | Partial (37/60 queries) |
-| 4 | **X-CLIP Base** | Microsoft | 512 | Yes (cross-frame attn) | Open-source | Done |
-| 5 | **Amazon Nova Multimodal** | Amazon (Bedrock) | 256–3072 (Matryoshka) | Yes | API | Pending (need Bedrock) |
-| 6 | **SigLIP 2 SO400M** | Google (open) | 1152 | No (frame-avg baseline) | Open-source | Done |
-| 7 | **InternVideo2-Stage2 6B** | OpenGVLab | 768 | Yes (temporal ViT) | Open-source | Done |
+| # | Model | Provider | Dims | Video Native | Type | Status | Registry id |
+|---|-------|----------|------|-------------|------|--------|-------------|
+| 1 | **Gemini Embedding 2** | Google | 768–3072 (Matryoshka) | Yes | API | Done | [gemini-embedding-2](https://mixpeek.com/models/gemini-embedding-2) |
+| 2 | **Twelve Labs Marengo 2.7** | Twelve Labs | 1024 | Yes | API | Partial (34/60 queries) | not listed |
+| 3 | **Mixedbread Wholembed v3** | Mixedbread | ColBERT (late interaction) | Yes | API (Stores) | Partial (37/60 queries) | not listed |
+| 4 | **X-CLIP Base** | Microsoft | 512 | Yes (cross-frame attn) | Open-source | Done | [xclip-base-patch32](https://mixpeek.com/models/xclip-base-patch32) |
+| 5 | **Amazon Nova Multimodal** | Amazon (Bedrock) | 256–3072 (Matryoshka) | Yes | API | Pending (need Bedrock) | not listed |
+| 6 | **SigLIP 2 SO400M** | Google (open) | 1152 | No (frame-avg baseline) | Open-source | Done | [siglip2-so400m-patch14-384](https://mixpeek.com/models/siglip2-so400m-patch14-384) |
+| 7 | **InternVideo2-Stage2 6B** | OpenGVLab | 768 | Yes (temporal ViT) | Open-source | Done | [internvideo2-stage2-6b](https://mixpeek.com/models/internvideo2-stage2-6b) |
 
 ### Why These Models
 
@@ -50,7 +51,7 @@ A head-to-head comparison of multimodal embedding models for text-to-video retri
 - **Mixedbread Wholembed v3**: ColBERT-style late-interaction retrieval. Uses Stores API — upload videos, search with text. No single embedding vector; retrieval is done server-side.
 - **X-CLIP Base**: Microsoft's video-text contrastive model. Extends CLIP with cross-frame temporal attention. Best open-source model with true temporal understanding.
 - **Amazon Nova**: AWS's five-modality model on Bedrock. The enterprise default.
-- **SigLIP 2 SO400M**: SOTA open-source image-text encoder. No video understanding — mean-pools 8 frames. Included as a baseline to quantify the cost of ignoring temporal structure.
+- **SigLIP 2 SO400M**: Open-source image-text encoder with no video understanding; it mean-pools 8 frames. Included as a baseline for what ignoring temporal structure costs. On these short clips it costs nothing measurable (see the note under Results).
 - **InternVideo2-Stage2 6B**: OpenGVLab's video foundation model. Contrastive video-text pretraining with temporal ViT backbone + BERT-large text encoder. The largest open-source model in this benchmark.
 
 ## Dataset
@@ -92,6 +93,16 @@ Following standard IR evaluation (BEIR, MTEB):
 - **Latency** — Embedding time per video (median, p95)
 - **Storage** — Bytes per embedding vector (float32)
 
+## Model identity
+
+Each adapter names its model by its id in the [Mixpeek model registry](https://mixpeek.com/models)
+(`models/registry.py`), which pins the Hugging Face repo and commit for open weights, the API name for
+hosted models, and the preprocessing each model expects. Open-weights models load at that pinned commit,
+and every `results/<model>.json` records `model_info.model`: the registry id, its page, the exact
+weights and what ran them. SigLIP 2 runs through [minipeek](https://github.com/mixpeek/minipeek)'s
+SigLIP embedder. Marengo, Wholembed v3 and Nova are not in the registry and record `registry_id: null`.
+The InternVideo2 row predates the pin and was not re-run.
+
 ## Running the Benchmark
 
 ### Prerequisites
@@ -111,7 +122,9 @@ export AWS_DEFAULT_REGION="us-east-1"
 export MIXEDBREAD_API_KEY="..."        # Wholembed v3
 ```
 
-X-CLIP and SigLIP 2 run locally (MPS/CUDA/CPU).
+X-CLIP and SigLIP 2 run locally (MPS/CUDA/CPU). The local adapters use transformers 4.x: under
+transformers 5, `get_image_features` returns an output object rather than a tensor, which both the
+adapters and minipeek's SigLIP embedder (at the pinned commit) expect.
 
 ### Run
 
@@ -142,11 +155,11 @@ Results are written to `results/` as JSON + `results/COMPARISON.md`.
 
 | Model | NDCG@1 | NDCG@5 | R@1 | R@5 | MRR |
 |-------|--------|--------|-----|-----|-----|
+| SigLIP 2 (frame-avg)† | 0.633 | 0.689 | 0.225 | 0.688 | 0.950 |
 | Marengo 2.7\* | 0.556 | 0.662 | 0.250 | 0.667 | 1.000 |
 | Gemini Embedding 2 | 0.600 | 0.652 | 0.200 | 0.600 | 0.887 |
 | Mixedbread Wholembed v3\*\* | 0.564 | 0.630 | 0.231 | 0.615 | 0.962 |
-| X-CLIP Base | 0.267 | 0.378 | 0.100 | 0.400 | 0.606 |
-| SigLIP 2 (frame-avg) | 0.133 | 0.160 | 0.075 | 0.212 | 0.435 |
+| X-CLIP Base† | 0.267 | 0.372 | 0.100 | 0.412 | 0.605 |
 | InternVideo2 6B | 0.050 | 0.176 | 0.037 | 0.263 | 0.396 |
 
 ### Hard Negative (adjacent domain — model should NOT be confused)
@@ -154,13 +167,15 @@ Results are written to `results/` as JSON + `results/COMPARISON.md`.
 | Model | NDCG@1 | NDCG@5 | R@5 | MRR |
 |-------|--------|--------|-----|-----|
 | Marengo 2.7\* | 1.000 | 0.846 | 0.841 | 1.000 |
+| SigLIP 2 (frame-avg)† | 1.000 | 0.811 | 0.750 | 1.000 |
 | Mixedbread Wholembed v3\*\* | 1.000 | 0.802 | 0.750 | 1.000 |
 | Gemini Embedding 2 | 0.800 | 0.790 | 0.800 | 0.900 |
-| X-CLIP Base | 0.200 | 0.322 | 0.350 | 0.467 |
-| SigLIP 2 (frame-avg) | 0.400 | 0.236 | 0.200 | 0.556 |
+| X-CLIP Base† | 0.200 | 0.322 | 0.350 | 0.467 |
 | InternVideo2 6B | 0.200 | 0.220 | 0.250 | 0.423 |
 
-Marengo and Mixedbread both achieve perfect NDCG@1 and MRR on hard negatives — never fooled by adjacent-domain queries. Gemini is close behind at 0.900 MRR.
+Marengo, Mixedbread and SigLIP 2 all reach perfect NDCG@1 and MRR on hard negatives, so none was fooled by an adjacent-domain query. Gemini is close behind at 0.900 MRR.
+
+† *Re-run December 2026; see the note under Results.*
 
 \* *Marengo: partial results — 34/60 queries evaluated.*
 \*\* *Mixedbread: partial results — 37/60 queries evaluated. Uses Stores-based retrieval (ColBERT-style).*
@@ -181,7 +196,7 @@ Marengo and Mixedbread both achieve perfect NDCG@1 and MRR on hard negatives —
 - All embeddings L2-normalized to unit vectors; retrieval uses cosine similarity
 - Random seed fixed at 42 for reproducibility
 - Videos normalized to uniform specs (640x360, 24fps, 10s max, H.264) to control for input variation
-- SigLIP 2 samples 8 frames uniformly and mean-pools frame embeddings
+- SigLIP 2 samples 8 frames uniformly and mean-pools frame embeddings; query text is padded to 64 tokens (max_length), as SigLIP was trained
 - X-CLIP samples 8 frames with cross-frame temporal attention
 - Gemini processes the full video natively via file upload
 - Marengo processes the full video natively via file upload (purpose-built video model)

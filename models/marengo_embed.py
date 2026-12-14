@@ -25,6 +25,7 @@ class MarengoEmbedder(BaseEmbedder):
     display_name = "Twelve Labs Marengo 2.7"
     dimensions = 1024
     is_api = True
+    backend = "hosted API"  # not in the Mixpeek model registry
 
     def __init__(self):
         api_key = os.environ.get("TWELVE_LABS_API_KEY")

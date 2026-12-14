@@ -38,6 +38,9 @@ class GeminiEmbedder(BaseEmbedder):
             raise ValueError("GOOGLE_API_KEY or GEMINI_API_KEY environment variable required")
         self.client = genai.Client(api_key=api_key)
         self.model_id = model_id
+        # The registry lists the GA id; the preview endpoint is not a registry entry
+        self.registry_id = model_id if model_id == "gemini-embedding-2" else None
+        self.backend = "hosted API (Gemini)"
         self.name = name or ("gemini_" + model_id.replace("gemini-", "").replace("-", "_"))
         self.display_name = display_name or model_id
         self.task_type = task_type

@@ -24,6 +24,7 @@ class NovaEmbedder(BaseEmbedder):
     display_name = "Amazon Nova Multimodal"
     dimensions = 1024
     is_api = True
+    backend = "hosted API"  # not in the Mixpeek model registry
 
     def __init__(self, dimensions: int = 1024):
         self.dimensions = dimensions
